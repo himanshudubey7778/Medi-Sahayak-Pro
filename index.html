@@ -30,8 +30,12 @@
         <div class="result-card" id="resultCard" style="display: none;">
             <div class="result-header">
                 <h3>📋 AI Report</h3>
-                <button id="speakBtn" class="btn-icon" onclick="toggleSound()">🔊 Suno</button>
+                <div class="action-buttons">
+                    <button id="copyBtn" class="btn-icon">📋 Copy</button>
+                    <button id="speakBtn" class="btn-icon" onclick="toggleSound()">🔊 Suno</button>
+                </div>
             </div>
+
             <div id="loadingText" class="loading" style="display: none">
                 Medi-Sahayak Dawa ko padh rha hai... <span class="dot-pulse">...</span>
             </div>

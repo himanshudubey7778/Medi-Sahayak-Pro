@@ -12,6 +12,7 @@ const analyzeBtn = document.getElementById('analyzeBtn');
 const resultCard = document.getElementById('resultCard');
 const loadingText = document.getElementById("loadingText");
 const resultContent = document.getElementById('resultContent');
+const copyBtn = document.getElementById('copyBtn');
 
 let imagePart = null;
 
@@ -103,3 +104,22 @@ window.toggleSound = function() {
         btn.innerText = "⏹️ Roko";
     }
 }
+
+copyBtn.addEventListener('click', () => {
+    const text = document.getElementById('resultContent').innerText;
+
+    if (!text) return;
+
+    navigator.clipboard.writeText(text).then(() => {
+        const originalText = copyBtn.innerText;
+        copyBtn.innerText = "✅ Copied!";
+        copyBtn.classList.add("copied");
+
+        setTimeout(() => {
+            copyBtn.innerText = originalText;
+            copyBtn.classList.remove("copied");
+        }, 2000);
+    }).catch(err => {
+        console.error('Failed to copy: ', err);
+    });
+});
