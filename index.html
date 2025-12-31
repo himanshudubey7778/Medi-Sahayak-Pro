@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medi-Sahayak Pro 2.0</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header>
+        <div class="logo">🏥 Medi-Sahayak <span>Pro</span></div>
+        <p>AI Powered Medical Assistant</p>
+    </header>
+
+        <main>
+        <div class="card">
+            <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                <div id="upload-placeholder">
+                    <span class="icon">📷</span>
+                    <p>Tap to Scan Medicine / Slip</p>
+                </div>
+                <img id="preview-image" src="" alt="Preview">
+            </div>
+            <input type="file" id="fileInput" accept="image/*" hidden>
+            <button id="analyzeBtn" class="btn-primary" disabled>🔍 Analyze Medicine</button>
+        </div>
+
+        <div class="result-card" id="resultCard" style="display: none;">
+            <div class="result-header">
+                <h3>📋 AI Report</h3>
+                <button id="speakBtn" class="btn-icon" onclick="toggleSound()">🔊 Suno</button>
+            </div>
+            <div id="loadingText" class="loading" style="display: none">
+                Medi-Sahayak Dawa ko padh rha hai... <span class="dot-pulse">...</span>
+            </div>
+            <div id="resultContent" class="content"></div>
+        </div>
+        </main>
+
+        <footer>
+            <p>Made with 🤖 by Himanshu</p>
+        </footer>
+
+        <script type="module" src="script.js"></script>
+</body>
+</html>
